@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horta de Temperos e Verduras em Casa — Do vaso à colheita, mesmo sem quintal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2E8D6;
+    --paper-deep: #EADFC8;
+    --paper-line: #D9C7A0;
+    --ink: #2B3A2A;
+    --ink-soft: #4A5A46;
+    --herb: #4B6B4E;
+    --herb-dark: #2F4A32;
+    --clay: #A8542F;
+    --clay-dark: #8A4526;
+    --mustard: #C99A3D;
+    --sage: #9DB88C;
+    --cream-card: #FBF6EA;
+    --shadow: rgba(43,58,42,0.18);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(
+        transparent 0px, transparent 37px, var(--paper-line) 38px
+      ),
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Lora', serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(75,107,78,0.05), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(168,84,47,0.05), transparent 35%),
+      radial-gradient(circle at 50% 90%, rgba(75,107,78,0.06), transparent 45%);
+  }
+
+  h1, h2, h3, .hand{
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--herb-dark);
+    line-height: 1.05;
+  }
+
+  .label{
+    font-family: 'Courier Prime', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    color: var(--clay-dark);
+  }
+
+  a { color: inherit; }
+
+  img, svg { display:block; max-width:100%; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- washi tape ---------- */
+  .tape{
+    position:absolute;
+    width: 90px; height: 30px;
+    background: repeating-linear-gradient(45deg, rgba(201,154,61,0.55), rgba(201,154,61,0.55) 6px, rgba(201,154,61,0.4) 6px, rgba(201,154,61,0.4) 12px);
+    opacity:0.85;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+  }
+
+  /* ---------- header / nav ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    backdrop-filter: blur(6px);
+    background: rgba(242,232,214,0.88);
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 24px;
+    max-width: 1080px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Caveat', cursive; font-size:1.6rem; font-weight:700;
+    color: var(--herb-dark);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{ width:8px;height:8px;border-radius:50%; background:var(--clay); display:inline-block; }
+  .nav-cta{
+    font-family:'Courier Prime', monospace;
+    font-size:0.78rem; letter-spacing:0.06em;
+    background: var(--herb-dark); color: var(--cream-card);
+    padding: 10px 18px; border-radius: 3px;
+    text-decoration:none;
+    box-shadow: 3px 3px 0 var(--clay);
+    transition: transform 0.15s ease;
+  }
+  .nav-cta:hover{ transform: translate(-1px,-1px); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 72px 0 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Courier Prime', monospace;
+    font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase;
+    color: var(--herb-dark);
+    background: var(--sage);
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+    margin: 0 0 10px;
+  }
+  .hero .sub{
+    font-family:'Lora', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 46ch;
+  }
+  .hero p.lead{
+    font-size: 1.05rem;
+    color: var(--ink);
+    max-width: 52ch;
+    margin-bottom: 30px;
+  }
+  .cta-row{ display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-bottom:14px;}
+  .btn-primary{
+    font-family:'Courier Prime', monospace;
+    font-weight:700;
+    font-size: 0.95rem;
+    letter-spacing:0.03em;
+    text-decoration:none;
+    color: var(--cream-card);
+    background: var(--clay);
+    padding: 16px 30px;
+    border-radius: 4px;
+    box-shadow: 5px 5px 0 var(--herb-dark);
+    display:inline-block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--herb-dark); }
+  .price-note{ font-family:'Courier Prime', monospace; font-size:0.8rem; color: var(--ink-soft); }
+  .trust{
+    display:flex; gap:22px; flex-wrap:wrap; margin-top: 22px;
+    font-family:'Courier Prime', monospace; font-size:0.75rem; color: var(--ink-soft);
+  }
+  .trust span{ display:flex; align-items:center; gap:6px; }
+
+  /* book mockup */
+  .book-stage{ position:relative; display:flex; justify-content:center; }
+  .book{
+    width: 300px;
+    aspect-ratio: 3/4.3;
+    background: linear-gradient(160deg, var(--herb) 0%, var(--herb-dark) 100%);
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: 14px 18px 0 rgba(43,58,42,0.15), 0 30px 50px -20px rgba(43,58,42,0.5);
+    position: relative;
+    transform: rotate(-4deg);
+    padding: 26px 22px;
+    color: var(--cream-card);
+    display:flex; flex-direction:column; justify-content:space-between;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .book::before{
+    content:"";
+    position:absolute; left:14px; top:8px; bottom:8px; width:2px;
+    background: rgba(255,255,255,0.18);
+  }
+  .book .kicker{ font-family:'Courier Prime', monospace; font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; opacity:0.75; }
+  .book h3{ color: var(--cream-card); font-size: 2.2rem; margin: 10px 0 6px; }
+  .book .book-sub{ font-family:'Lora', serif; font-style:italic; font-size:0.85rem; opacity:0.85; }
+  .leaf-badge{
+    align-self:flex-end;
+    width: 64px; height:64px;
+    border-radius:50%;
+    background: var(--mustard);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Courier Prime', monospace;
+    font-size:0.62rem; text-align:center; line-height:1.15;
+    color: var(--herb-dark); font-weight:700;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    transform: rotate(8deg);
+  }
+  .polaroid{
+    position:absolute;
+    background: var(--cream-card);
+    padding: 10px 10px 26px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+  }
+  .polaroid.p1{ width:120px; right:-22px; top:-18px; transform: rotate(9deg); }
+  .polaroid.p2{ width:110px; left:-30px; bottom:6px; transform: rotate(-8deg); }
+  .polaroid .swatch{ width:100%; aspect-ratio:1/1; }
+  .polaroid figcaption{ font-family:'Caveat', cursive; font-size:1rem; color: var(--ink-soft); text-align:center; margin-top:4px; }
+  .swatch.sw1{ background: linear-gradient(160deg,#8AA377,#4B6B4E); }
+  .swatch.sw2{ background: linear-gradient(160deg,#C99A3D,#A8542F); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 76px 0; position:relative; }
+  .divider{
+    width:100%; height:1px;
+    background: var(--paper-line);
+    position:relative;
+    margin: 0 auto;
+  }
+  .divider::before{
+    content:"✂ ---------------------------------------------------------------------------------------------------------";
+    position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+    font-family:'Courier Prime', monospace; font-size:0.7rem; color: var(--paper-line);
+    white-space:nowrap; overflow:hidden; width:100%; text-align:center;
+    background: var(--paper);
+  }
+
+  .section-head{ max-width: 640px; margin: 0 0 44px; }
+  .section-head .label{ margin-bottom: 10px; display:block; }
+  .section-head h2{ font-size: clamp(2rem, 4vw, 2.9rem); margin:0 0 12px; }
+  .section-head p{ color: var(--ink-soft); font-size:1.02rem; }
+  .center{ text-align:center; margin-left:auto; margin-right:auto; }
+
+  /* ---------- pain section ---------- */
+  .pain-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap: 22px;
+  }
+  .pain-card{
+    background: var(--cream-card);
+    border: 1px solid var(--paper-line);
+    border-radius: 6px;
+    padding: 26px 22px;
+    position: relative;
+  }
+  .pain-card .mark{ font-family:'Caveat',cursive; font-size:2.4rem; color: var(--clay); line-height:1; }
+  .pain-card p{ margin: 10px 0 0; font-size:0.98rem; color: var(--ink); }
+
+  /* ---------- notebook note (signature element) ---------- */
+  .note{
+    background: var(--cream-card);
+    border-left: 4px solid var(--herb);
+    border-radius: 2px 8px 8px 2px;
+    padding: 22px 26px;
+    box-shadow: 4px 4px 0 rgba(75,107,78,0.12);
+    position: relative;
+  }
+  .note .note-tag{
+    font-family:'Courier Prime', monospace; font-size:0.7rem; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--herb-dark); opacity:0.75;
+    display:block; margin-bottom:8px;
+  }
+  .note p{ font-family:'Caveat', cursive; font-size:1.35rem; color: var(--ink); margin:0; line-height:1.35; }
+  .note .who{ font-family:'Courier Prime', monospace; font-size:0.75rem; color: var(--ink-soft); display:block; margin-top:12px; }
+
+  /* ---------- chapters (what's inside) ---------- */
+  .chapters{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .chap{
+    background: var(--paper-deep);
+    border: 1px solid var(--paper-line);
+    border-radius: 6px;
+    padding: 20px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .chap .num{
+    font-family:'Caveat', cursive; font-size:2rem; color: var(--clay);
+    min-width: 40px;
+  }
+  .chap h4{ margin:0 0 4px; font-family:'Lora',serif; font-weight:600; font-size:1rem; color:var(--herb-dark); }
+  .chap p{ margin:0; font-size:0.88rem; color: var(--ink-soft); }
+  .chap.bonus{ background: linear-gradient(135deg, var(--sage), #cbdcbb); border-color: var(--herb); }
+
+  /* ---------- plant table ---------- */
+  .table-wrap{
+    background: var(--cream-card);
+    border-radius: 8px;
+    overflow:hidden;
+    border: 1px solid var(--paper-line);
+    box-shadow: 6px 6px 0 rgba(75,107,78,0.1);
+  }
+  table{ width:100%; border-collapse: collapse; font-family:'Lora',serif; }
+  thead th{
+    background: var(--herb-dark); color: var(--cream-card);
+    font-family:'Courier Prime', monospace; font-size:0.72rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    padding: 14px 16px; text-align:left; font-weight:400;
+  }
+  tbody td{ padding: 13px 16px; border-bottom: 1px solid var(--paper-line); font-size:0.94rem; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:nth-child(odd){ background: rgba(157,184,140,0.12); }
+  .pill{
+    display:inline-block; padding: 3px 10px; border-radius: 20px;
+    font-family:'Courier Prime', monospace; font-size:0.7rem;
+    background: var(--sage); color: var(--herb-dark);
+  }
+  .pill.hard{ background: #E7C9A9; color: var(--clay-dark); }
+
+  /* ---------- offer ---------- */
+  .offer{
+    background: var(--herb-dark);
+    color: var(--cream-card);
+    border-radius: 14px;
+    padding: 56px 44px;
+    position: relative;
+    overflow:hidden;
+  }
+  .offer::after{
+    content:"";
+    position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+    border-radius:50%; background: radial-gradient(circle, rgba(201,154,61,0.25), transparent 70%);
+  }
+  .offer-grid{ display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items:center; position:relative; z-index:1;}
+  .offer h2{ color:var(--cream-card); font-size: clamp(1.9rem,3.6vw,2.6rem); margin:0 0 14px;}
+  .offer ul{ list-style:none; padding:0; margin: 22px 0; display:flex; flex-direction:column; gap:12px; }
+  .offer ul li{ display:flex; gap:10px; align-items:flex-start; font-size:0.98rem; }
+  .offer ul li .ic{ color: var(--mustard); font-family:'Caveat',cursive; font-size:1.3rem; line-height:1;}
+  .price-box{
+    background: var(--cream-card); color: var(--ink);
+    border-radius: 10px; padding: 30px 26px; text-align:center;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+  }
+  .price-box .was{ font-family:'Courier Prime', monospace; font-size:0.85rem; color: var(--ink-soft); text-decoration: line-through; }
+  .price-box .now{ font-family:'Caveat', cursive; font-size: 3.4rem; color: var(--clay); line-height:1; margin: 6px 0; }
+  .price-box .now sup{ font-size:1.4rem; top:-0.9em; }
+  .price-box .btn-primary{ width:100%; margin-top:14px; box-shadow: 5px 5px 0 var(--herb-dark); }
+  .price-box .guarantee{ font-family:'Courier Prime', monospace; font-size:0.72rem; color: var(--ink-soft); margin-top:14px; }
+
+  /* ---------- for-you / not-for-you ---------- */
+  .split{ display:grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .split .col{ padding: 26px; border-radius: 8px; }
+  .split .yes{ background: rgba(157,184,140,0.22); border: 1px solid var(--herb); }
+  .split .no{ background: rgba(168,84,47,0.08); border: 1px solid var(--clay); }
+  .split h3{ font-size:1.5rem; margin:0 0 14px; }
+  .split ul{ margin:0; padding-left: 20px; color: var(--ink); font-size:0.95rem; display:flex; flex-direction:column; gap:8px;}
+
+  /* ---------- faq ---------- */
+  .faq-item{
+    border-bottom: 1px solid var(--paper-line);
+    padding: 20px 0;
+  }
+  .faq-item summary{
+    cursor: pointer;
+    font-family:'Lora', serif; font-weight:600; font-size:1.05rem;
+    color: var(--herb-dark);
+    list-style: none;
+    display:flex; justify-content:space-between; align-items:center; gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{
+    content:"+"; font-family:'Caveat',cursive; font-size:1.8rem; color: var(--clay); flex-shrink:0;
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] summary::after{ transform: rotate(45deg); }
+  .faq-item p{ margin: 12px 0 0; color: var(--ink-soft); font-size:0.96rem; max-width: 65ch; }
+
+  /* ---------- footer cta ---------- */
+  .final-cta{ text-align:center; padding: 90px 0 70px; }
+  .final-cta h2{ font-size: clamp(2.2rem,5vw,3.4rem); max-width: 18ch; margin: 0 auto 18px; }
+  .final-cta p{ color: var(--ink-soft); max-width: 50ch; margin: 0 auto 30px; }
+
+  footer{
+    background: var(--herb-dark); color: rgba(251,246,234,0.7);
+    padding: 34px 0; font-family:'Courier Prime', monospace; font-size:0.75rem;
+  }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .book-stage{ order:-1; margin-bottom: 10px; }
+    .pain-grid{ grid-template-columns:1fr; }
+    .chapters{ grid-template-columns: 1fr 1fr; }
+    .offer-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    table{ font-size:0.85rem; }
+  }
+  @media (max-width: 560px){
+    .chapters{ grid-template-columns: 1fr; }
+    .nav .nav-cta{ display:none; }
+    thead th:nth-child(2), tbody td:nth-child(2){ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+  }
+
+  .fade-up{
+    opacity:0; transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span>Caderno de Horta</div>
+    <a class="nav-cta" href="#oferta">Quero meu exemplar →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">📗 e-book · 24 páginas · leitura direta ao ponto</span>
+      <h1>Horta de temperos e verduras em casa</h1>
+      <p class="sub">Do vaso à colheita, mesmo sem quintal.</p>
+      <p class="lead">Se você já pagou caro por um maço de cheiro-verde que murchou na geladeira em dois dias, este guia foi escrito pra você. Um parapeito de janela já é suficiente pra ter manjericão, cebolinha e salsinha sempre frescos — sem quintal, sem sítio e sem complicação.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://pay.hotmart.com/N106718220D" target="_blank" rel="noopener">Quero começar minha horta →</a>
+      </div>
+      <p class="price-note">Acesso imediato após a compra · leia no celular, tablet ou computador</p>
+      <div class="trust">
+        <span>🌱 Guia passo a passo</span>
+        <span>🧺 9 capítulos + bônus</span>
+        <span>📋 Cronograma imprimível</span>
+      </div>
+    </div>
+
+    <div class="book-stage">
+      <div class="tape" style="top:-10px; left:calc(50% - 45px); transform:rotate(-3deg);"></div>
+      <div class="book">
+        <div>
+          <span class="kicker">Guia prático · Edição de bolso</span>
+          <h3>Horta de Temperos<br>e Verduras em Casa</h3>
+          <p class="book-sub">Do vaso à colheita, mesmo sem quintal</p>
+        </div>
+        <div class="leaf-badge">9 CAP.<br>+ bônus</div>
+      </div>
+      <figure class="polaroid p1">
+        <div class="swatch sw1"></div>
+        <figcaption>cebolinha, 3 sem.</figcaption>
+      </figure>
+      <figure class="polaroid p2">
+        <div class="swatch sw2"></div>
+        <figcaption>vasinho da janela</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">O problema que você já conhece</span>
+      <h2>Toda vez que a horta parece coisa pra quem tem quintal</h2>
+      <p>Você não precisa de sítio. Precisa só do primeiro empurrão certo.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card fade-up">
+        <div class="mark">"</div>
+        <p>Comprei muda, plantei errado e ela morreu na primeira semana — achei que não tinha mão pra planta nenhuma.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="mark">"</div>
+        <p>Todo tutorial que encontro fala de canteiro, quintal e sol o dia inteiro. Eu moro em apartamento.</p>
+      </div>
+      <div class="pain-card fade-up">
+        <div class="mark">"</div>
+        <p>Já perdi as contas de quanto cheiro-verde jogo fora na geladeira todo mês.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Direto do caderno da autora</span>
+      <h2>Por que ter sua própria horta em casa</h2>
+    </div>
+    <div class="note fade-up" style="max-width:640px;">
+      <span class="note-tag">🌿 Do meu caderno de horta</span>
+      <p>"No meu caso, comecei com apenas dois vasos na varanda: um de cebolinha e outro de salsinha. Em menos de um mês já estava colhendo cebolinha toda semana para o arroz e o feijão — e foi esse resultado rápido que me fez continuar."</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">O que tem dentro do guia</span>
+      <h2>9 capítulos, do zero até o prato</h2>
+      <p>Nada de teoria solta: cada capítulo termina com um checklist prático antes de seguir pro próximo passo.</p>
+    </div>
+    <div class="chapters">
+      <div class="chap fade-up"><span class="num">1</span><div><h4>Avaliando seu espaço</h4><p>Como descobrir a luz, o espaço e o cantinho certo da sua casa antes de comprar qualquer coisa.</p></div></div>
+      <div class="chap fade-up"><span class="num">2</span><div><h4>Vasos e recipientes</h4><p>O que todo vaso precisa ter — inclusive opções gratuitas com garrafa PET e latas.</p></div></div>
+      <div class="chap fade-up"><span class="num">3</span><div><h4>Terra e adubo sem complicação</h4><p>A mistura básica certa e a camada de drenagem que evita perder mudas.</p></div></div>
+      <div class="chap fade-up"><span class="num">4</span><div><h4>Fichas das principais ervas</h4><p>Manjericão, hortelã, cebolinha, salsinha, alecrim e orégano — sol, rega e colheita de cada uma.</p></div></div>
+      <div class="chap fade-up"><span class="num">5</span><div><h4>Fichas das principais verduras</h4><p>Alface, rúcula, couve e espinafre — e como colher sem arrancar a planta inteira.</p></div></div>
+      <div class="chap fade-up"><span class="num">6</span><div><h4>Passo a passo do plantio</h4><p>Da muda pronta à primeira rega, incluindo os primeiros 7 dias delicados.</p></div></div>
+      <div class="chap fade-up"><span class="num">7</span><div><h4>Cronograma de cuidados</h4><p>Uma rotina semanal simples pra nunca mais regar "no automático".</p></div></div>
+      <div class="chap fade-up"><span class="num">8</span><div><h4>Erros comuns e pragas</h4><p>Pulgão, lesma, mosca-branca e fungos — sinais e soluções caseiras, sem veneno.</p></div></div>
+      <div class="chap fade-up"><span class="num">9</span><div><h4>Da horta para a mesa</h4><p>Colheita, conservação e como congelar ervas em cubos de azeite por até 3 meses.</p></div></div>
+      <div class="chap bonus fade-up"><span class="num">★</span><div><h4>Bônus: cronograma imprimível</h4><p>Uma tabela-resumo de todas as plantas do livro pra colar perto da sua horta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">Visão geral rápida</span>
+      <h2>As 10 plantas mais fáceis pra começar hoje</h2>
+    </div>
+    <div class="table-wrap fade-up">
+      <table>
+        <thead>
+          <tr><th>Planta</th><th>Sol</th><th>Rega</th><th>Colheita a partir de</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Manjericão</td><td>Muito</td><td>Média</td><td><span class="pill">4–6 semanas</span></td></tr>
+          <tr><td>Hortelã</td><td>Média</td><td>Alta</td><td><span class="pill">3–4 semanas</span></td></tr>
+          <tr><td>Cebolinha</td><td>Média</td><td>Média</td><td><span class="pill">3 semanas</span></td></tr>
+          <tr><td>Salsinha</td><td>Média</td><td>Média</td><td><span class="pill hard">6–8 semanas</span></td></tr>
+          <tr><td>Alecrim</td><td>Muito</td><td>Baixa</td><td><span class="pill hard">8–10 semanas</span></td></tr>
+          <tr><td>Orégano</td><td>Muito</td><td>Baixa</td><td><span class="pill hard">8 semanas</span></td></tr>
+          <tr><td>Alface</td><td>Média</td><td>Alta</td><td><span class="pill">4–6 semanas</span></td></tr>
+          <tr><td>Rúcula</td><td>Média</td><td>Média</td><td><span class="pill">3–4 semanas</span></td></tr>
+          <tr><td>Couve</td><td>Muito</td><td>Média</td><td><span class="pill hard">8–10 semanas</span></td></tr>
+          <tr><td>Espinafre</td><td>Média</td><td>Alta</td><td><span class="pill">5–6 semanas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">Esse guia é pra você?</span>
+      <h2>Sem enrolação: veja se bate com sua situação</h2>
+    </div>
+    <div class="split">
+      <div class="col yes fade-up">
+        <h3>🌿 É pra você se...</h3>
+        <ul>
+          <li>Você nunca plantou nada na vida e quer resultado real em poucas semanas</li>
+          <li>Mora em apartamento e só tem uma janela ou varanda pequena</li>
+          <li>Está cansado de jogar fora tempero fresco que murcha na geladeira</li>
+          <li>Prefere um passo a passo direto, sem termos técnicos de jardinagem</li>
+        </ul>
+      </div>
+      <div class="col no fade-up">
+        <h3>🪴 Talvez não seja se...</h3>
+        <ul>
+          <li>Você já cultiva horta há anos e domina os fundamentos</li>
+          <li>Está procurando um curso avançado de paisagismo ou produção em escala</li>
+          <li>Não tem nenhum cantinho com pelo menos algumas horas de luz por dia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="offer fade-up">
+      <div class="offer-grid">
+        <div>
+          <span class="label" style="color:var(--mustard);">A oferta</span>
+          <h2>Leve o "Horta de Temperos e Verduras em Casa" agora</h2>
+          <ul>
+            <li><span class="ic">✓</span> E-book completo em PDF — 9 capítulos + bônus imprimível</li>
+            <li><span class="ic">✓</span> Fichas prontas de 10 plantas: sol, rega e prazo de colheita</li>
+            <li><span class="ic">✓</span> Cronograma semanal de cuidados pra não esquecer de regar</li>
+            <li><span class="ic">✓</span> Guia de pragas e soluções caseiras, sem veneno</li>
+            <li><span class="ic">✓</span> Acesso imediato, leia no celular assim que comprar</li>
+          </ul>
+        </div>
+        <div class="price-box">
+          <span class="was">de R$ 47,00</span>
+          <div class="now"><sup>R$</sup>27,90</div>
+          <span class="price-note">pagamento único · acesso vitalício</span>
+          <a class="btn-primary" href="https://pay.hotmart.com/N106718220D" target="_blank" rel="noopener">Comprar agora na Hotmart →</a>
+          <p class="guarantee">🔒 Compra 100% segura via Hotmart</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="label">Perguntas frequentes</span>
+      <h2>Antes de você plantar o primeiro vasinho</h2>
+    </div>
+    <div style="max-width:720px; margin:0 auto;">
+      <details class="faq-item" open>
+        <summary>Preciso ter quintal ou varanda grande?</summary>
+        <p>Não. O guia foi pensado pra quem tem só um parapeito de janela de 40 cm — isso já é suficiente para 2 ou 3 vasos pequenos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Nunca plantei nada na vida. Serve pra mim?</summary>
+        <p>Sim — esse é exatamente o público do livro. A linguagem é direta, sem termos técnicos, e o Capítulo 1 começa do zero absoluto: observar a luz e o espaço que você já tem.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Como recebo o e-book depois de comprar?</summary>
+        <p>A compra é processada pela Hotmart e o acesso é liberado imediatamente após a confirmação do pagamento, direto no seu e-mail.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Funciona em qualquer região do Brasil?</summary>
+        <p>Sim. As orientações de sol, rega e adubação valem para ambientes internos e externos com luz natural, em qualquer clima do país.</p>
+      </details>
+      <details class="faq-item">
+        <summary>E se eu não conseguir acessar o arquivo?</summary>
+        <p>É só entrar em contato pelo suporte da Hotmart informando o e-mail usado na compra, que o acesso é reenviado.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <span class="label center" style="display:block;">Última página do caderno</span>
+    <h2>Algumas mudas vão morrer. E está tudo bem.</h2>
+    <p>Quem hoje tem uma varanda verde cheia de temperos também começou com um único vasinho de cebolinha na janela. O seu pode começar hoje.</p>
+    <a class="btn-primary" href="https://pay.hotmart.com/N106718220D" target="_blank" rel="noopener">Quero minha horta em casa →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Horta de Temperos e Verduras em Casa</span>
+    <span>Produto digital vendido via Hotmart</span>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
